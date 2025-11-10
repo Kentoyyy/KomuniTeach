@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F7F9FA;
+  --foreground: #1F2A37;
+  --primary: #2EC4B6;
+  --primary-dark: #26A69A;
+  --primary-light: #4DD0E1;
+  --primary-lighter: #80DEEA;
+  --primary-lightest: #B2EBF2;
+  --neutral: #F7F9FA;
+  --neutral-dark: #E5E7EB;
+  --charcoal: #1F2A37;
+  --charcoal-light: #374151;
+  --accent: #FF6B6B;
+  --accent-light: #FF8E8E;
+  --accent-lighter: #FFB3B3;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-poppins: var(--font-poppins);
+  --font-inter: var(--font-inter);
+  
+  /* Custom Color Palette - Creative & Energetic Theme */
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-light: var(--primary-light);
+  --color-primary-lighter: var(--primary-lighter);
+  --color-primary-lightest: var(--primary-lightest);
+  --color-neutral: var(--neutral);
+  --color-neutral-dark: var(--neutral-dark);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-light: var(--charcoal-light);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-accent-lighter: var(--accent-lighter);
+}
+
+/* Glowing effect for hero section - Teal theme */
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(46, 196, 182, 0.15),
+                0 0 40px rgba(46, 196, 182, 0.1),
+                0 0 60px rgba(46, 196, 182, 0.05);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(46, 196, 182, 0.2),
+                0 0 60px rgba(46, 196, 182, 0.15),
+                0 0 90px rgba(46, 196, 182, 0.08);
+  }
+}
+
+.hero-glow {
+  animation: glow 4s ease-in-out infinite;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar - Minimalist Design */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F9FAFB;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E5E7EB;
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D1D5DB;
+}
+
+/* Firefox Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #E5E7EB #F9FAFB;
+}
+
+/* 3D Floating Animation */
+@keyframes float3d {
+  0%, 100% {
+    transform: translateY(0px) rotateY(0deg) rotateX(0deg);
+  }
+  25% {
+    transform: translateY(-20px) rotateY(5deg) rotateX(2deg);
+  }
+  50% {
+    transform: translateY(-10px) rotateY(0deg) rotateX(-2deg);
+  }
+  75% {
+    transform: translateY(-15px) rotateY(-5deg) rotateX(2deg);
+  }
+}
+
+@keyframes float3d-shadow {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translateY(10px) scale(1.05);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(5px) scale(1);
+    opacity: 0.3;
+  }
+  75% {
+    transform: translateY(8px) scale(1.02);
+    opacity: 0.28;
+  }
+}
+
+.hero-logo-3d {
+  animation: float3d 6s ease-in-out infinite;
+  filter: drop-shadow(0 20px 40px rgba(59, 130, 246, 0.3))
+          drop-shadow(0 10px 20px rgba(59, 130, 246, 0.2))
+          drop-shadow(0 5px 10px rgba(59, 130, 246, 0.15))
+          drop-shadow(0 0 30px rgba(59, 130, 246, 0.1));
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.hero-logo-3d:hover {
+  animation-duration: 3s;
+}
+
+/* 3D Carousel Styles - Minimalist */
+.perspective-1000 {
+  perspective: 800px;
+  perspective-origin: center center;
+  transform-style: preserve-3d;
+}
+
+@media (max-width: 1023px) {
+  .perspective-1000 {
+    perspective: 400px;
+  }
+}
+
+.carousel-3d-container {
+  transform-style: preserve-3d;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-slide-3d {
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 1023px) {
+  .carousel-slide-3d {
+    transform-style: flat;
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+  }
+}
+
+.hero-slide-image {
+  filter: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  display: block !important;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 1023px) {
+  .hero-slide-image {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain;
+  }
+}
+
+/* Minimalist - no shadows, clean design */
